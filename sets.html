@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sets - Brillo & Estilo</title>
+<style>
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* BODY */
+body {
+    background-color: #fffaf6;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(90deg, #ff9966, #ff5e62);
+    padding: 25px 20px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    margin-bottom: 20px; /* espacio para carrito */
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* MENÚ */
+header nav ul.menu {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+header nav ul.menu li a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    background-color: rgba(255,255,255,0.2);
+}
+
+header nav ul.menu li a:hover {
+    background-color: #fff;
+    color: #ff5e62;
+    transform: translateY(-3px);
+}
+
+/* CARRITO FIJO EN SU LUGAR (NO FLOTANTE) */
+.carrito {
+    width: 90%;
+    max-width: 400px;
+    margin: 20px auto; /* centrado debajo del header */
+    background-color: #fff0f5;
+    border: 2px solid #ff5e62;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.carrito h3 {
+    color: #ff5e62;
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+    text-align: center;
+}
+
+.lista-carrito {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 10px;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.lista-carrito li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    background-color: #ffe6f0;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.lista-carrito li button {
+    background-color: #ff5e62;
+    border: none;
+    color: white;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.lista-carrito li button:hover {
+    background-color: #e75480;
+}
+
+.carrito .total {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: #ff5e62;
+    text-align: right;
+}
+
+.carrito .btn-pagar {
+    width: 100%;
+    padding: 10px 20px;
+    background-color: #25D366;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.carrito .btn-pagar:hover {
+    background-color: #128C7E;
+}
+
+/* MAIN */
+main.contenido-productos {
+    padding: 20px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+main.contenido-productos h2 {
+    font-size: 2.5rem;
+    color: #ff5e62;
+    margin-bottom: 30px;
+}
+
+/* GRID DE PRODUCTOS */
+.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    justify-items: center;
+}
+
+/* CARD DE PRODUCTO */
+.producto-card {
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    max-width: 250px;
+}
+
+.producto-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.producto-card h4 {
+    font-size: 1.1rem;
+    color: #ff5e62;
+    margin-bottom: 10px;
+}
+
+.producto-card p {
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.producto-card button {
+    margin-top: 10px;
+    padding: 10px 15px;
+    border: 2px solid #ff5e62;
+    background-color: #fff;
+    color: #ff5e62;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.producto-card button:hover {
+    background-color: #ff5e62;
+    color: white;
+    transform: translateY(-3px);
+}
+
+.producto-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* FOOTER */
+footer {
+    background-color: #ff9966;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 1rem;
+}
+
+/* MÓVIL */
+@media screen and (max-width: 600px) {
+    .carrito {
+        width: 95%;
+    }
+    .lista-carrito li {
+        font-size: 0.85rem;
+    }
+    .carrito .btn-pagar {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>💫 Sets Completos - Brillo & Estilo</h1>
+<nav>
+<ul class="menu">
+<li><a href="index.html">Inicio</a></li>
+<li><a href="shampoos.html">Shampoos</a></li>
+<li><a href="mascarillas.html">Mascarillas</a></li>
+<li><a href="cremas.html">Cremas</a></li>
+<li><a href="tratamientos.html">Tratamientos</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- CARRITO CENTRADO NO FLOTANTE -->
+<div class="carrito">
+<h3>🛒 Carrito</h3>
+<ul id="carrito-items"></ul>
+<p class="total">Total: Bs 0</p>
+<button class="btn-pagar" onclick="window.location.href='pago.html'">Pagar</button>
+</div>
+
+<main class="contenido-productos">
+<h2>Sets Completos</h2>
+<div class="productos-grid">
+
+<!-- PRODUCTOS -->
+<div class="producto-card" data-nombre="Garnier Fructis - Set Revitalización Hair Food Sandía" data-precio="75">
+<img src="img/product2.jpeg" alt="Set Sandía Garnier">
+<h4>Garnier Fructis - Set Revitalización Hair Food Sandía</h4>
+<p>Incluye shampoo, acondicionador y mascarilla. Revitaliza y aporta brillo instantáneo.</p>
+<button class="agregar">Añadir al carrito - Bs 75</button>
+</div>
+
+<div class="producto-card" data-nombre="Garnier Fructis - Set Nutrición Hair Food Aguacate" data-precio="78">
+<img src="img/product3.jpeg" alt="Set Aguacate Garnier">
+<h4>Garnier Fructis - Set Nutrición Hair Food Aguacate</h4>
+<p>Perfecto para cabello seco. Nutre intensamente con aguacate y aceites naturales.</p>
+<button class="agregar">Añadir al carrito - Bs 78</button>
+</div>
+
+<div class="producto-card" data-nombre="Garnier Fructis - Set Hidratación Hair Food Aloe Vera" data-precio="80">
+<img src="img/product4.jpeg" alt="Set Aloe Vera Garnier">
+<h4>Garnier Fructis - Set Hidratación Hair Food Aloe Vera</h4>
+<p>Hidrata profundamente sin dejar sensación grasa. Ideal para uso frecuente.</p>
+<button class="agregar">Añadir al carrito - Bs 80</button>
+</div>
+
+<div class="producto-card" data-nombre="Herbal Essences - Set Hidratación Leche de Coco" data-precio="82">
+<img src="img/product2.jpeg" alt="Set Herbal Essences Coco">
+<h4>Herbal Essences - Set Hidratación Leche de Coco</h4>
+<p>Combina limpieza, nutrición y suavidad con la fragancia tropical del coco.</p>
+<button class="agregar">Añadir al carrito - Bs 82</button>
+</div>
+
+<div class="producto-card" data-nombre="Herbal Essences - Set Anti-Frizz Lavanda y Aceite de Almendras" data-precio="85">
+<img src="img/product13.jpeg" alt="Set Herbal Essences Lavanda">
+<h4>Herbal Essences - Set Anti-Frizz Lavanda y Aceite de Almendras</h4>
+<p>Controla el frizz y aporta suavidad duradera con extractos naturales.</p>
+<button class="agregar">Añadir al carrito - Bs 85</button>
+</div>
+
+<div class="producto-card" data-nombre="Cantú - Set para Rizos de Seda" data-precio="90">
+<img src="img/product24.jpeg" alt="Set Cantú Rizos de Seda">
+<h4>Cantú - Set para Rizos de Seda</h4>
+<p>Kit completo para definición y nutrición de rizos, con manteca de karité y aceites.</p>
+<button class="agregar">Añadir al carrito - Bs 90</button>
+</div>
+
+<div class="producto-card" data-nombre="Skala - Set para Peinar #Mais Cachos" data-precio="78">
+<img src="img/product67.jpeg" alt="Set Skala Cachos">
+<h4>Skala - Set para Peinar #Mais Cachos</h4>
+<p>Favorece la definición natural del rizo y deja una textura sedosa.</p>
+<button class="agregar">Añadir al carrito - Bs 78</button>
+</div>
+
+<div class="producto-card" data-nombre="Skala - Set para Peinar #Divino Potão" data-precio="80">
+<img src="img/product2.jpeg" alt="Set Skala Divino Potao">
+<h4>Skala - Set para Peinar #Divino Potão</h4>
+<p>Da brillo y control al cabello rizado, manteniendo una hidratación constante.</p>
+<button class="agregar">Añadir al carrito - Bs 80</button>
+</div>
+
+</div>
+</main>
+
+<script>
+let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+
+function actualizarCarrito() {
+  const ul = document.getElementById('carrito-items');
+  ul.innerHTML = '';
+  let total = 0;
+  carrito.forEach((item,index)=>{
+    const li = document.createElement('li');
+    li.innerHTML = `${item.nombre} - Bs ${item.precio} <button onclick="quitar(${index})">X</button>`;
+    ul.appendChild(li);
+    total += parseFloat(item.precio);
+  });
+  document.querySelector('.carrito p.total').textContent = `Total: Bs ${total}`;
+  localStorage.setItem('carrito', JSON.stringify(carrito));
+}
+
+function quitar(index){
+  carrito.splice(index,1);
+  actualizarCarrito();
+}
+
+document.querySelectorAll('.agregar').forEach(btn=>{
+  btn.addEventListener('click', (e)=>{
+    const card = e.target.parentElement;
+    const nombre = card.getAttribute('data-nombre');
+    const precio = card.getAttribute('data-precio');
+    carrito.push({nombre, precio});
+    actualizarCarrito();
+  });
+});
+
+actualizarCarrito();
+</script>
+
+<footer>
+<p>© 2025 Brillo & Estilo | Todos los derechos reservados</p>
+</footer>
+
+</body>
+</html>

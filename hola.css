@@ -1,0 +1,240 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* BODY */
+body {
+    background-color: #fffaf6;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(90deg, #ff9966, #ff5e62);
+    padding: 25px 20px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* MENÚ */
+header nav ul.menu {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+header nav ul.menu li a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    background-color: rgba(255,255,255,0.2);
+}
+
+header nav ul.menu li a:hover {
+    background-color: #fff;
+    color: #ff5e62;
+    transform: translateY(-3px);
+}
+
+/* CARRITO FIJO DEBAJO DEL HEADER */
+.carrito {
+    position: fixed;
+    top: 100px; /* debajo del header (ajustar según altura del header) */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 400px;
+    background-color: #fff0f5;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    z-index: 1000;
+}
+
+.carrito h3 {
+    color: #ff5e62;
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+    text-align: center;
+}
+
+/* LISTA DE PRODUCTOS DEL CARRITO */
+.lista-carrito {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 10px;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.lista-carrito li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    background-color: #ffe6f0;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.lista-carrito li button {
+    background-color: #ff5e62;
+    border: none;
+    color: white;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.lista-carrito li button:hover {
+    background-color: #e75480;
+}
+
+/* TOTAL Y BOTÓN PAGAR */
+.carrito .total {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: #ff5e62;
+    text-align: right;
+}
+
+.carrito .btn-pagar {
+    width: 100%;
+    padding: 10px 20px;
+    background-color: #25D366; /* verde WhatsApp */
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.carrito .btn-pagar:hover {
+    background-color: #128C7E;
+}
+
+/* MAIN: productos debajo del carrito */
+main.contenido-productos {
+    padding: 20px;
+    text-align: center;
+    margin-top: 350px; /* espacio suficiente para que el carrito fijo no tape los productos */
+}
+
+main.contenido-productos h2 {
+    font-size: 2.5rem;
+    color: #ff5e62;
+    margin-bottom: 30px;
+}
+
+/* GRID DE PRODUCTOS */
+.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    justify-items: center;
+}
+
+/* CARD DE PRODUCTO */
+.producto-card {
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    max-width: 250px;
+}
+
+.producto-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.producto-card h4 {
+    font-size: 1.1rem;
+    color: #ff5e62;
+    margin-bottom: 10px;
+}
+
+.producto-card p {
+    font-size: 0.95rem;
+    color: #555;
+}
+
+/* BOTÓN AÑADIR AL CARRITO */
+.producto-card button {
+    margin-top: 10px;
+    padding: 10px 15px;
+    border: 2px solid #ff5e62;
+    background-color: #fff;
+    color: #ff5e62;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.producto-card button:hover {
+    background-color: #ff5e62;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* EFECTO HOVER EN CARD */
+.producto-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* FOOTER */
+footer {
+    background-color: #ff9966;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 1rem;
+}
+
+/* AJUSTES PARA MÓVILES */
+@media screen and (max-width: 600px) {
+    .carrito {
+        width: 95%;
+    }
+    .lista-carrito li {
+        font-size: 0.85rem;
+    }
+    .carrito .btn-pagar {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+    main.contenido-productos {
+        margin-top: 300px; /* ajusta margen superior en móviles */
+    }
+}
